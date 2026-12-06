@@ -35,6 +35,7 @@ import os
 import re
 import sys
 import json
+import hashlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -73,7 +74,7 @@ VALID_EXPECT = {"selfbuilt", "thirdparty", "manual"}
 VALID_ROLE = {"junction", "link", "storage"}
 SURFACE_KEYS = {"id", "platform", "relpath", "expect", "role", "required", "note"}
 KNOWN_NOISE_KEYS = {"relpath", "note"}
-NOISE_ENTRY_KEYS = {"surface", "names", "note"}
+NOISE_ENTRY_KEYS = {"surface", "unknown_exempt", "stale_exempt", "fingerprint", "note"}
 # 已裁定的长期噪音由 load_surfaces() 填：known_noise（整目录）与 noise_entries（面内条目），
 # 供自检与提醒共用。不变量 I8：不登记就会每次倾倒数百条，把真信号稀释掉。
 KNOWN_NOISE = []
@@ -191,10 +192,25 @@ def validate_config(surfaces, known_noise=(), noise_entries=()):
         if not isinstance(surf, str) or surf not in seen_ids:
             errors.append(f"{where} surface 必须是已声明的分发目标 id（当前 {surf!r}；"
                           f"已声明: {', '.join(sorted(seen_ids))}）")
-        names = e.get("names")
-        if (not isinstance(names, list) or not names or
-                not all(isinstance(x, str) and x.strip() for x in names)):
-            errors.append(f"{where} names 必须是非空字符串数组")
+        def valid_name_list(key):
+            values = e.get(key)
+            ok = (isinstance(values, list) and values and
+                  all(isinstance(x, str) and x.strip() for x in values))
+            if not ok:
+                errors.append(f"{where} {key} 必须是非空字符串数组")
+            return values if ok else None
+
+        unknown_exempt = valid_name_list("unknown_exempt")
+        stale_exempt = valid_name_list("stale_exempt")
+        fingerprint = e.get("fingerprint")
+        if not isinstance(fingerprint, str) or not fingerprint.strip():
+            errors.append(f"{where} fingerprint 必须是非空字符串")
+        if unknown_exempt is not None and stale_exempt is not None:
+            members = ",".join(sorted(set(unknown_exempt) | set(stale_exempt)))
+            expected = hashlib.sha256(members.encode("utf-8")).hexdigest()[:12]
+            if isinstance(fingerprint, str) and fingerprint.strip() != expected:
+                errors.append(f"{where} 名单构成已变化，请重新裁定并更新 fingerprint"
+                              f"（期望 {expected}，当前 {fingerprint}）")
         note = e.get("note")
         if not isinstance(note, str) or not note.strip():
             errors.append(f"{where} note 必须写清为何裁定为噪音（没写等于没裁定）")
@@ -450,7 +466,8 @@ def frontmatter_name(skill_dir):
     return None
 
 
-def audit(label, path, pools, role="", required=False, noise=None):
+def audit(label, path, pools, role="", required=False,
+          unknown_names=None, stale_names=None, note=""):
     if not path.is_dir():
         print(f"  [WARN] surface missing: {label}（本机无此面）")
         if required:
@@ -475,12 +492,13 @@ def audit(label, path, pools, role="", required=False, noise=None):
     missing = sorted(expected - present)
     extra = sorted(managed - expected)
     residue = present - expected - managed
-    adj_names = frozenset(noise["names"]) if noise else frozenset()
-    unknown = sorted(residue - adj_names)
-    adjudicated = sorted(residue & adj_names)
+    unknown_names = frozenset(unknown_names or ())
+    stale_names = frozenset(stale_names or ())
+    unknown = sorted(residue - unknown_names)
+    adjudicated = sorted(residue & unknown_names)
     name_mismatch = []
     for n in sorted(present):
-        if n in adj_names:
+        if n in unknown_names:
             continue   # 已裁定的面内噪音（如市场件）不按我们的目录名纪律要求
         fm = frontmatter_name(path / n)
         if fm and fm != n:
@@ -494,17 +512,17 @@ def audit(label, path, pools, role="", required=False, noise=None):
     if role in ("", "junction", "link", "storage"):
         # 自建：必须是**指向本仓库的链接**（is_managed 认的就是这个）
         owned = pools.get("selfbuilt", set())
-        # 已裁定为面内噪音的名字（noise_entries）豁免：它们由工具自身机制管理，
-        # 即便与 expected 的同源同名（如 workbuddy 自带的 docx/pdf/xlsx vs npx 同名件）
-        # 也不要求被本体系的链接顶替。裁定即明示"保留现状"，此处与 [UNK] 的豁免口径一致。
-        stale_owned = ((present - managed) & owned) - adj_names
+        # stale_exempt 裁定的名字豁免：它们由工具自身机制管理，即便与 expected 的同源同名
+        # （如 workbuddy 自带的 docx/pdf/xlsx vs npx 同名件）也不要求被本体系的链接顶替。
+        # 裁定即明示"保留现状"；此处只豁免 [STALE]，与 [UNK]/[NAME] 的 unknown_exempt 分开。
+        stale_owned = ((present - managed) & owned) - stale_names
         # 第三方（该面声明了 thirdparty 且不是存储面）：必须是**链接**——指向该平台的 npx 仓库层，
         # 因此不必落在仓库/LLMWiki 之下。**不看登记表**：一个名字只要进了该平台的仓库层，
         # 这一面就必须用链接承载它；仍是真实副本就是"冻结副本"，如实报出来（迁移由人做）。
         # 存储面本身是第三方真实目录的所在地，不参与。
         stale_tp = set()
         if role != "storage":
-            for n in sorted((present & pools.get("thirdparty", set())) - adj_names):
+            for n in sorted((present & pools.get("thirdparty", set())) - stale_names):
                 e = path / n
                 if not (e.is_symlink() or read_link_target(e) is not None):
                     stale_tp.add(n)
@@ -529,7 +547,7 @@ def audit(label, path, pools, role="", required=False, noise=None):
                   f"（工具按 name 注册，会顶出同名重复；归一：改目录名或改 name）")
     if adjudicated:
         print(f"  [裁定] {label}  {len(adjudicated)} 项面内噪音"
-              f"（已裁定：{noise['note']}）—— 只提醒、不影响退出码")
+              f"（已裁定：{note}）—— 只提醒、不影响退出码")
     return bad
 
 
@@ -596,8 +614,12 @@ def main(argv=None):
     for e in NOISE_ENTRIES:
         if not (isinstance(e, dict) and isinstance(e.get("surface"), str)):
             continue
-        slot = noise_by_surface.setdefault(e["surface"], {"names": set(), "note": ""})
-        slot["names"].update(n for n in (e.get("names") or []) if isinstance(n, str))
+        slot = noise_by_surface.setdefault(e["surface"], {
+            "unknown_exempt": set(), "stale_exempt": set(), "note": ""})
+        slot["unknown_exempt"].update(
+            n for n in (e.get("unknown_exempt") or []) if isinstance(n, str))
+        slot["stale_exempt"].update(
+            n for n in (e.get("stale_exempt") or []) if isinstance(n, str))
         if e.get("note"):
             slot["note"] = e["note"]
     for sf in expanded:
@@ -608,8 +630,10 @@ def main(argv=None):
             sub["manual"] = manual.get(sf["id"], set())
         if not sf["path"].is_dir() and sf["required"]:
             req_missing.append(sf["label"])
+        nz = noise_by_surface.get(sf["id"], {})
         bad |= audit(sf["label"], sf["path"], sub, sf["role"], sf["required"],
-                     noise_by_surface.get(sf["id"]))
+                     nz.get("unknown_exempt", set()), nz.get("stale_exempt", set()),
+                     nz.get("note", ""))
     report_undeclared([sf["path"] for sf in expanded], KNOWN_NOISE)
     if bad:
         if req_missing:
