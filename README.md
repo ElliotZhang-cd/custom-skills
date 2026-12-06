@@ -34,7 +34,7 @@
 | `agents` | `~/.agents/skills` | storage | 自建、第三方 |
 | `claude` | `~/.claude/skills` | link | 自建、第三方 |
 | `agents-win` | `%USERPROFILE%\.agents\skills` | storage | 第三方 |
-| `workbuddy` | `%USERPROFILE%\.workbuddy\skills` | junction | 自建 |
+| `workbuddy` | `%USERPROFILE%\.workbuddy\skills` | junction | 自建、第三方、手工技能 |
 | `zcode` | `%USERPROFILE%\.zcode\skills` | junction | 自建、第三方、手工技能 |
 | `dsh` | `%USERPROFILE%\.dsh\skills` | junction | 自建、第三方、手工技能 |
 <!-- TARGETS_TABLE_END -->
