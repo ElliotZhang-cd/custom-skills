@@ -12,27 +12,27 @@
 
 | 名字 | 来源 | 一句话 | 更新时间 | 所在目标 |
 |---|---|---|---|---|
-| domain-modeling | github.com/mattpocock/skills | 构建打磨项目领域模型（CONTEXT.md/ADR），grill-with-docs 的依赖 | 2026-08-23 | ZCode+DSH |
-| grill-with-docs | github.com/mattpocock/skills | 拷问式访谈 + 顺带产出 ADR 和术语表（编排 grilling + domain-modeling） | 2026-08-23 | ZCode+DSH |
-| handoff | github.com/mattpocock/skills | 把当前对话压缩成交接文档 | 2026-08-23 | ZCode+DSH |
-| teach | github.com/mattpocock/skills | 在工作区内多会话教你新技能/概念 | 2026-08-23 | ZCode+DSH |
-| to-questionnaire | github.com/mattpocock/skills | 把答不了的决策转成问卷给别人填 | 2026-08-23 | ZCode+DSH |
-| wait-what | github.com/mattpocock/skills | 消息没落地时停止并用统一语言重述 | 2026-08-23 | ZCode+DSH |
-| writing-for-agents | github.com/mattpocock/skills | 给 agent 写文档（skills/AGENTS.md/CLAUDE.md） | 2026-08-23 | ZCode+DSH |
-| agent-browser | 来源不详 | Browser automation CLI for AI agents. Use when the user need… | 2026-08-13 | ZCode+DSH |
-| ai-textbook-distilling | 来源不详 | Distills multiple textbooks and lecture videos into one priv… | 2026-08-24 | ZCode+DSH |
-| banner-design | 来源不详 | Design banners for social media, ads, website heroes, creati… | 2026-08-13 | ZCode+DSH |
-| brand | 来源不详 | Brand voice, visual identity, messaging frameworks, asset ma… | 2026-08-13 | ZCode+DSH |
-| chart-visualization | 来源不详 | This skill should be used when the user wants to visualize d… | 2026-08-13 | ZCode+DSH |
-| consulting-analysis | 来源不详 | Use this skill when the user requests to generate, create, o… | 2026-08-13 | ZCode+DSH |
-| data-analysis | 来源不详 | Use this skill when the user uploads Excel (.xlsx/.xls) or C… | 2026-08-13 | ZCode+DSH |
-| design | 来源不详 | Comprehensive design skill: brand identity, design tokens, U… | 2026-08-13 | ZCode+DSH |
-| design-system | 来源不详 | Token architecture, component specifications, and slide gene… | 2026-08-13 | ZCode+DSH |
-| frontend-design | 来源不详 | Create distinctive, production-grade frontend interfaces wit… | 2026-08-13 | ZCode+DSH |
-| gh-cli | 来源不详 | GitHub CLI (gh) comprehensive reference for repositories, is… | 2026-08-13 | ZCode+DSH |
-| git-commit | 来源不详 | Execute git commit with conventional commit message analysis… | 2026-08-13 | ZCode+DSH |
-| slides | 来源不详 | Create strategic HTML presentations with Chart.js, design to… | 2026-08-13 | ZCode+DSH |
-| ui-styling | 来源不详 | Create beautiful, accessible user interfaces with shadcn/ui … | 2026-08-13 | ZCode+DSH |
+| domain-modeling | github.com/mattpocock/skills | 构建打磨项目领域模型（CONTEXT.md/ADR），grill-with-docs 的依赖 | 2026-08-23 | ZCode+DSH+workbuddy |
+| grill-with-docs | github.com/mattpocock/skills | 拷问式访谈 + 顺带产出 ADR 和术语表（编排 grilling + domain-modeling） | 2026-08-23 | ZCode+DSH+workbuddy |
+| handoff | github.com/mattpocock/skills | 把当前对话压缩成交接文档 | 2026-08-23 | ZCode+DSH+workbuddy |
+| teach | github.com/mattpocock/skills | 在工作区内多会话教你新技能/概念 | 2026-08-23 | ZCode+DSH+workbuddy |
+| to-questionnaire | github.com/mattpocock/skills | 把答不了的决策转成问卷给别人填 | 2026-08-23 | ZCode+DSH+workbuddy |
+| wait-what | github.com/mattpocock/skills | 消息没落地时停止并用统一语言重述 | 2026-08-23 | ZCode+DSH+workbuddy |
+| writing-for-agents | github.com/mattpocock/skills | 给 agent 写文档（skills/AGENTS.md/CLAUDE.md） | 2026-08-23 | ZCode+DSH+workbuddy |
+| agent-browser | 来源不详 | Browser automation CLI for AI agents. Use when the user need… | 2026-08-13 | ZCode+DSH+workbuddy |
+| ai-textbook-distilling | 来源不详 | Distills multiple textbooks and lecture videos into one priv… | 2026-08-24 | ZCode+DSH+workbuddy |
+| banner-design | 来源不详 | Design banners for social media, ads, website heroes, creati… | 2026-08-13 | ZCode+DSH+workbuddy |
+| brand | 来源不详 | Brand voice, visual identity, messaging frameworks, asset ma… | 2026-08-13 | ZCode+DSH+workbuddy |
+| chart-visualization | 来源不详 | This skill should be used when the user wants to visualize d… | 2026-08-13 | ZCode+DSH+workbuddy |
+| consulting-analysis | 来源不详 | Use this skill when the user requests to generate, create, o… | 2026-08-13 | ZCode+DSH+workbuddy |
+| data-analysis | 来源不详 | Use this skill when the user uploads Excel (.xlsx/.xls) or C… | 2026-08-13 | ZCode+DSH+workbuddy |
+| design | 来源不详 | Comprehensive design skill: brand identity, design tokens, U… | 2026-08-13 | ZCode+DSH+workbuddy |
+| design-system | 来源不详 | Token architecture, component specifications, and slide gene… | 2026-08-13 | ZCode+DSH+workbuddy |
+| frontend-design | 来源不详 | Create distinctive, production-grade frontend interfaces wit… | 2026-08-13 | ZCode+DSH+workbuddy |
+| gh-cli | 来源不详 | GitHub CLI (gh) comprehensive reference for repositories, is… | 2026-08-13 | ZCode+DSH+workbuddy |
+| git-commit | 来源不详 | Execute git commit with conventional commit message analysis… | 2026-08-13 | ZCode+DSH+workbuddy |
+| slides | 来源不详 | Create strategic HTML presentations with Chart.js, design to… | 2026-08-13 | ZCode+DSH+workbuddy |
+| ui-styling | 来源不详 | Create beautiful, accessible user interfaces with shadcn/ui … | 2026-08-13 | ZCode+DSH+workbuddy |
 
 > 依赖：`grill-with-docs` → `domain-modeling`（其另一依赖 `grilling` 已迁入 npx 仓库层，不在本表）。
 > 本表**只保留仍在账上的名字与其来源**；不写条目数、不写已删除项、不写溯源进度——那些是历史的活，归 git 历史与 LLMWiki 的 `log.md`（写在这里必漂）。

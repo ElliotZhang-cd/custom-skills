@@ -494,14 +494,17 @@ def audit(label, path, pools, role="", required=False, noise=None):
     if role in ("", "junction", "link", "storage"):
         # 自建：必须是**指向本仓库的链接**（is_managed 认的就是这个）
         owned = pools.get("selfbuilt", set())
-        stale_owned = (present - managed) & owned
+        # 已裁定为面内噪音的名字（noise_entries）豁免：它们由工具自身机制管理，
+        # 即便与 expected 的同源同名（如 workbuddy 自带的 docx/pdf/xlsx vs npx 同名件）
+        # 也不要求被本体系的链接顶替。裁定即明示"保留现状"，此处与 [UNK] 的豁免口径一致。
+        stale_owned = ((present - managed) & owned) - adj_names
         # 第三方（该面声明了 thirdparty 且不是存储面）：必须是**链接**——指向该平台的 npx 仓库层，
         # 因此不必落在仓库/LLMWiki 之下。**不看登记表**：一个名字只要进了该平台的仓库层，
         # 这一面就必须用链接承载它；仍是真实副本就是"冻结副本"，如实报出来（迁移由人做）。
         # 存储面本身是第三方真实目录的所在地，不参与。
         stale_tp = set()
         if role != "storage":
-            for n in sorted(present & pools.get("thirdparty", set())):
+            for n in sorted((present & pools.get("thirdparty", set())) - adj_names):
                 e = path / n
                 if not (e.is_symlink() or read_link_target(e) is not None):
                     stale_tp.add(n)
