@@ -102,56 +102,89 @@ def ledger_faces():
     return out
 
 
+def _check_surface_identity(i, s, seen_ids):
+    """身份段：对象类型、未知字段、id 合法性与唯一性。返回 (errors, where)。"""
+    errors = []
+    where = f"surfaces[{i}]"
+    if not isinstance(s, dict):
+        errors.append(f"{where} 不是对象")
+        return errors, where
+    sid = s.get("id")
+    if sid:
+        where = f"surfaces[{i}] (id={sid})"
+    unknown = sorted(set(s) - SURFACE_KEYS)
+    if unknown:
+        errors.append(f"{where} 含未知字段: {', '.join(unknown)}"
+                      f"（合法字段: {', '.join(sorted(SURFACE_KEYS))}）")
+    if not isinstance(sid, str) or not sid:
+        errors.append(f"{where} 缺少 id")
+    elif not all(c.islower() or c.isdigit() or c == "-" for c in sid):
+        errors.append(f"{where} id 只能用小写字母/数字/连字符: {sid!r}")
+    elif sid in seen_ids:
+        errors.append(f"{where} id 与其他条目重复")
+    else:
+        seen_ids.add(sid)
+    return errors, where
+
+
+def _check_surface_platform(s, where):
+    """平台段：platform 漏写会让 Windows 端静默剔除该目标。"""
+    if s.get("platform") not in VALID_PLATFORM:
+        return [f"{where} platform 必须是 win 或 posix（当前 {s.get('platform')!r}）；"
+                f"漏写会让该目标在 Windows 端被静默剔除"]
+    return []
+
+
+def _check_surface_role(s, where):
+    """角色段：role 与 required 的类型/取值。"""
+    errors = []
+    if s.get("role") not in VALID_ROLE:
+        errors.append(f"{where} role 必须是 junction / link / storage"
+                      f"（当前 {s.get('role')!r}）")
+    if "required" in s and not isinstance(s["required"], bool):
+        errors.append(f"{where} required 必须是布尔（当前 {s['required']!r}）")
+    return errors
+
+
+def _check_surface_expect(s, where, sid):
+    """期望段：relpath 与 expect。manual 池另受 LEDGER_TOKENS 约束。"""
+    errors = []
+    rel = s.get("relpath")
+    if not isinstance(rel, list) or not rel or not all(
+            isinstance(x, str) and x for x in rel):
+        errors.append(f"{where} relpath 必须是非空字符串数组")
+    if "expect" not in s:
+        errors.append(f"{where} 缺少 expect（键名拼错会静默把该目标全部降为「多余」）")
+        return errors
+    exp = s.get("expect")
+    if not isinstance(exp, list):
+        errors.append(f"{where} expect 必须是数组")
+        return errors
+    bad = sorted(set(exp) - VALID_EXPECT)
+    if bad:
+        errors.append(f"{where} expect 含非法来源: {', '.join(bad)}"
+                      f"（合法: {', '.join(sorted(VALID_EXPECT))}）")
+    if "manual" in exp and sid not in LEDGER_TOKENS:
+        errors.append(f"{where} 声明了 manual 但 id 不在 LEDGER_TOKENS，"
+                      f"该目标的 manual 池会恒为空")
+    return errors
+
+
 def _validate_surfaces(surfaces):
-    """surfaces 段自检。返回 (errors, seen_ids)。"""
+    """surfaces 段自检。返回 (errors, seen_ids)。
+
+    按身份 / 平台 / 期望 / 角色四段分解；错误顺序与拆分前一致
+    （未知字段 → id → platform → relpath → expect → role → required）。"""
     errors = []
     seen_ids = set()
     for i, s in enumerate(surfaces, 1):
-        where = f"surfaces[{i}]"
+        ident_errors, where = _check_surface_identity(i, s, seen_ids)
+        errors.extend(ident_errors)
         if not isinstance(s, dict):
-            errors.append(f"{where} 不是对象")
             continue
-        sid = s.get("id")
-        if sid:
-            where = f"surfaces[{i}] (id={sid})"
-        unknown = sorted(set(s) - SURFACE_KEYS)
-        if unknown:
-            errors.append(f"{where} 含未知字段: {', '.join(unknown)}"
-                          f"（合法字段: {', '.join(sorted(SURFACE_KEYS))}）")
-        if not isinstance(sid, str) or not sid:
-            errors.append(f"{where} 缺少 id")
-        elif not all(c.islower() or c.isdigit() or c == "-" for c in sid):
-            errors.append(f"{where} id 只能用小写字母/数字/连字符: {sid!r}")
-        elif sid in seen_ids:
-            errors.append(f"{where} id 与其他条目重复")
-        else:
-            seen_ids.add(sid)
-        if s.get("platform") not in VALID_PLATFORM:
-            errors.append(f"{where} platform 必须是 win 或 posix（当前 {s.get('platform')!r}）；"
-                          f"漏写会让该目标在 Windows 端被静默剔除")
-        rel = s.get("relpath")
-        if not isinstance(rel, list) or not rel or not all(
-                isinstance(x, str) and x for x in rel):
-            errors.append(f"{where} relpath 必须是非空字符串数组")
-        if "expect" not in s:
-            errors.append(f"{where} 缺少 expect（键名拼错会静默把该目标全部降为「多余」）")
-        else:
-            exp = s.get("expect")
-            if not isinstance(exp, list):
-                errors.append(f"{where} expect 必须是数组")
-            else:
-                bad = sorted(set(exp) - VALID_EXPECT)
-                if bad:
-                    errors.append(f"{where} expect 含非法来源: {', '.join(bad)}"
-                                  f"（合法: {', '.join(sorted(VALID_EXPECT))}）")
-                if "manual" in exp and sid not in LEDGER_TOKENS:
-                    errors.append(f"{where} 声明了 manual 但 id 不在 LEDGER_TOKENS，"
-                                  f"该目标的 manual 池会恒为空")
-        if s.get("role") not in VALID_ROLE:
-            errors.append(f"{where} role 必须是 junction / link / storage"
-                          f"（当前 {s.get('role')!r}）")
-        if "required" in s and not isinstance(s["required"], bool):
-            errors.append(f"{where} required 必须是布尔（当前 {s['required']!r}）")
+        errors.extend(_check_surface_platform(s, where))
+        errors.extend(_check_surface_expect(s, where, s.get("id")))
+        errors.extend(_check_surface_role(s, where))
     return errors, seen_ids
 
 
@@ -637,37 +670,19 @@ def retire_mode(sid, surfaces):
     return 0
 
 
-def main(argv=None):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    surfaces = load_surfaces()
-    if surfaces is None:
-        return 1   # 配置不可用：不静默空跑
-    errs = validate_config(surfaces, KNOWN_NOISE, NOISE_ENTRIES)
-    if errs:
-        print("[audit] 错误: 分发清单/账本自检未通过（不静默降级，见 R5）:")
-        for e in errs:
-            print(f"  - {e}")
-        return 1
-    if "--retire" in argv:
-        i = argv.index("--retire")
-        if i + 1 >= len(argv):
-            print("[retire] 用法: check_distribution.py --retire <surface-id>")
-            return 2
-        return retire_mode(argv[i + 1], surfaces)
-    pools = {
-        "selfbuilt": selfbuilt_set(),
-    }
-    local_tp = thirdparty_set()
-    conflict = sorted(pools["selfbuilt"] & local_tp)
-    manual = manual_entries()
-    expanded = expand_surfaces(surfaces)
-    print(f"[audit] 真相源 {len(pools['selfbuilt']) + len(local_tp)} 个"
-          f"（自建 {len(pools['selfbuilt'])} / 第三方 {len(local_tp)}（本机锁））；"
-          f"手动件登记表 {sum(len(v) for v in manual.values())} 条")
-    if conflict:
-        print(f"[CONFLICT] 命名冲突（自建 ∩ 第三方同名，必须改名）: {', '.join(conflict)}")
-    bad = bool(conflict)
-    req_missing = []
+def _parse_retire(argv, surfaces):
+    """处理 --retire 预览模式。返回 None 表示未进入该模式。"""
+    if "--retire" not in argv:
+        return None
+    i = argv.index("--retire")
+    if i + 1 >= len(argv):
+        print("[retire] 用法: check_distribution.py --retire <surface-id>")
+        return 2
+    return retire_mode(argv[i + 1], surfaces)
+
+
+def _collect_noise_by_surface():
+    """把 NOISE_ENTRIES 汇总成 {surface_id: {unknown_exempt, stale_exempt, note}}。"""
     noise_by_surface = {}
     for e in NOISE_ENTRIES:
         if not (isinstance(e, dict) and isinstance(e.get("surface"), str)):
@@ -680,18 +695,63 @@ def main(argv=None):
             n for n in (e.get("stale_exempt") or []) if isinstance(n, str))
         if e.get("note"):
             slot["note"] = e["note"]
+    return noise_by_surface
+
+
+def _pools_for_surface(sf, pools, manual):
+    """按该面 expect 声明的来源池取期望集合。"""
+    sub = {k: (v if k in sf["expect"] else set()) for k, v in pools.items()}
+    if "thirdparty" in sf["expect"]:
+        sub["thirdparty"] = thirdparty_set(sf["home"])   # 按被审面所在平台取锁
+    if "manual" in sf["expect"]:
+        sub["manual"] = manual.get(sf["id"], set())
+    return sub
+
+
+def _run_audit_loop(expanded, pools, manual, noise_by_surface):
+    """逐面审计。返回 (bad, req_missing)。"""
+    bad = False
+    req_missing = []
     for sf in expanded:
-        sub = {k: (v if k in sf["expect"] else set()) for k, v in pools.items()}
-        if "thirdparty" in sf["expect"]:
-            sub["thirdparty"] = thirdparty_set(sf["home"])   # 按被审面所在平台取锁
-        if "manual" in sf["expect"]:
-            sub["manual"] = manual.get(sf["id"], set())
+        sub = _pools_for_surface(sf, pools, manual)
         if not sf["path"].is_dir() and sf["required"]:
             req_missing.append(sf["label"])
         nz = noise_by_surface.get(sf["id"], {})
         bad |= audit(sf["label"], sf["path"], sub, sf["role"], sf["required"],
                      nz.get("unknown_exempt", set()), nz.get("stale_exempt", set()),
                      nz.get("note", ""))
+    return bad, req_missing
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    surfaces = load_surfaces()
+    if surfaces is None:
+        return 1   # 配置不可用：不静默空跑
+    errs = validate_config(surfaces, KNOWN_NOISE, NOISE_ENTRIES)
+    if errs:
+        print("[audit] 错误: 分发清单/账本自检未通过（不静默降级，见 R5）:")
+        for e in errs:
+            print(f"  - {e}")
+        return 1
+    rc = _parse_retire(argv, surfaces)
+    if rc is not None:
+        return rc
+    pools = {
+        "selfbuilt": selfbuilt_set(),
+    }
+    local_tp = thirdparty_set()
+    conflict = sorted(pools["selfbuilt"] & local_tp)
+    manual = manual_entries()
+    expanded = expand_surfaces(surfaces)
+    print(f"[audit] 真相源 {len(pools['selfbuilt']) + len(local_tp)} 个"
+          f"（自建 {len(pools['selfbuilt'])} / 第三方 {len(local_tp)}（本机锁））；"
+          f"手动件登记表 {sum(len(v) for v in manual.values())} 条")
+    if conflict:
+        print(f"[CONFLICT] 命名冲突（自建 ∩ 第三方同名，必须改名）: {', '.join(conflict)}")
+    bad, req_missing = _run_audit_loop(
+        expanded, pools, manual, _collect_noise_by_surface())
+    bad = bool(conflict) or bad
     report_undeclared([sf["path"] for sf in expanded], KNOWN_NOISE)
     if bad:
         if req_missing:
