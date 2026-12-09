@@ -102,14 +102,9 @@ def ledger_faces():
     return out
 
 
-def validate_config(surfaces, known_noise=(), noise_entries=()):
-    """声明自检（R5）：字段缺失/拼错一律报错，不静默降级。
-
-    三类历史静默失败：platform 漏写 → Windows 端静默剔除该目标（连 [skip] 都不打）；
-    expect 键名或值拼错 → 该目标全部条目降 UNKNOWN；目标 id 不在 LEDGER_TOKENS →
-    该目标的 manual 池恒为空、账本里的手工技能一起失踪。"""
+def _validate_surfaces(surfaces):
+    """surfaces 段自检。返回 (errors, seen_ids)。"""
     errors = []
-    tokens = set(LEDGER_TOKENS.values())
     seen_ids = set()
     for i, s in enumerate(surfaces, 1):
         where = f"surfaces[{i}]"
@@ -157,11 +152,24 @@ def validate_config(surfaces, known_noise=(), noise_entries=()):
                           f"（当前 {s.get('role')!r}）")
         if "required" in s and not isinstance(s["required"], bool):
             errors.append(f"{where} required 必须是布尔（当前 {s['required']!r}）")
+    return errors, seen_ids
+
+
+def _validate_ledger():
+    """账本「所在目标」列的 token 自检。"""
+    errors = []
+    tokens = set(LEDGER_TOKENS.values())
     for face, lines in sorted(ledger_faces().items()):
         for part in [p.strip().lower() for p in face.split("+")]:
             if part and part not in tokens:
                 errors.append(f"账本第 {lines[0]} 行「{face}」含未声明的目标 token: {part!r}"
                               f"（已声明: {', '.join(sorted(tokens))}）")
+    return errors
+
+
+def _validate_known_noise(known_noise):
+    """known_noise（整目录级噪音）自检。"""
+    errors = []
     for i, k in enumerate(known_noise or [], 1):
         where = f"known_noise[{i}]"
         if not isinstance(k, dict):
@@ -179,6 +187,12 @@ def validate_config(surfaces, known_noise=(), noise_entries=()):
         note = k.get("note")
         if not isinstance(note, str) or not note.strip():
             errors.append(f"{where} note 必须写清为何裁定为噪音（没写等于没裁定）")
+    return errors
+
+
+def _validate_noise_entries(noise_entries, seen_ids):
+    """noise_entries（面内条目级噪音）自检，含名单构成指纹。"""
+    errors = []
     for i, e in enumerate(noise_entries or [], 1):
         where = f"noise_entries[{i}]"
         if not isinstance(e, dict):
@@ -192,6 +206,7 @@ def validate_config(surfaces, known_noise=(), noise_entries=()):
         if not isinstance(surf, str) or surf not in seen_ids:
             errors.append(f"{where} surface 必须是已声明的分发目标 id（当前 {surf!r}；"
                           f"已声明: {', '.join(sorted(seen_ids))}）")
+
         def valid_name_list(key):
             values = e.get(key)
             ok = (isinstance(values, list) and values and
@@ -215,6 +230,21 @@ def validate_config(surfaces, known_noise=(), noise_entries=()):
         if not isinstance(note, str) or not note.strip():
             errors.append(f"{where} note 必须写清为何裁定为噪音（没写等于没裁定）")
     return errors
+
+
+def validate_config(surfaces, known_noise=(), noise_entries=()):
+    """声明自检（R5）：字段缺失/拼错一律报错，不静默降级。
+
+    三类历史静默失败：platform 漏写 → Windows 端静默剔除该目标（连 [skip] 都不打）；
+    expect 键名或值拼错 → 该目标全部条目降 UNKNOWN；目标 id 不在 LEDGER_TOKENS →
+    该目标的 manual 池恒为空、账本里的手工技能一起失踪。
+
+    四个领域各自成函数；错误顺序与拆分前一致（surfaces → 账本 → known_noise → noise_entries）。"""
+    err_surfaces, seen_ids = _validate_surfaces(surfaces)
+    return (err_surfaces
+            + _validate_ledger()
+            + _validate_known_noise(known_noise)
+            + _validate_noise_entries(noise_entries, seen_ids))
 
 
 DISCOVER_MAX_DEPTH = 4
@@ -466,14 +496,8 @@ def frontmatter_name(skill_dir):
     return None
 
 
-def audit(label, path, pools, role="", required=False,
-          unknown_names=None, stale_names=None, note=""):
-    if not path.is_dir():
-        print(f"  [WARN] surface missing: {label}（本机无此面）")
-        if required:
-            return True   # 汇总行由 main() 打印
-        return False
-    expected = set().union(*pools.values())
+def _scan_surface(path):
+    """扫描一个面：返回 (present, managed, broken)。只读，不打印。"""
     present, managed, broken = set(), set(), []
     for e in sorted(path.iterdir()):
         if e.is_symlink() and not e.exists():
@@ -489,11 +513,16 @@ def audit(label, path, pools, role="", required=False,
             present.add(e.name)
             if is_managed(e):
                 managed.add(e.name)
+    return present, managed, broken
+
+
+def _classify_surface(path, present, managed, broken, pools, role,
+                      unknown_names, stale_names):
+    """判定核心：只计算、不打印。返回 findings 字典。"""
+    expected = set().union(*pools.values())
     missing = sorted(expected - present)
     extra = sorted(managed - expected)
     residue = present - expected - managed
-    unknown_names = frozenset(unknown_names or ())
-    stale_names = frozenset(stale_names or ())
     unknown = sorted(residue - unknown_names)
     adjudicated = sorted(residue & unknown_names)
     name_mismatch = []
@@ -527,28 +556,57 @@ def audit(label, path, pools, role="", required=False,
                 if not (e.is_symlink() or read_link_target(e) is not None):
                     stale_tp.add(n)
         stale = sorted(stale_owned | stale_tp)
-    bad = bool(missing or extra or broken or stale)
-    if not bad and not unknown and not name_mismatch:
-        print(f"  [OK]   {label}  对齐（{len(present & expected)}/{len(expected)}）")
+    return {
+        "expected": expected,
+        "present": present,
+        "missing": missing,
+        "extra": extra,
+        "broken": broken,
+        "stale": stale,
+        "unknown": unknown,
+        "adjudicated": adjudicated,
+        "name_mismatch": name_mismatch,
+        "bad": bool(missing or extra or broken or stale),
+    }
+
+
+def _render_surface(label, f, note=""):
+    """呈现层：把 findings 打印出来。唯一产生输出的地方。"""
+    if not f["bad"] and not f["unknown"] and not f["name_mismatch"]:
+        print(f"  [OK]   {label}  对齐（{len(f['present'] & f['expected'])}/{len(f['expected'])}）")
     else:
-        if missing:
-            print(f"  [MISS] {label}  缺失: {', '.join(missing)}")
-        if extra:
-            print(f"  [EXTRA]{label}  僵尸: {', '.join(extra)} （源已改名/删除，确认后手动删）")
-        if broken:
-            print(f"  [BRK ] {label}  死链: {', '.join(broken)}")
-        if stale:
-            print(f"  [STALE]{label}  非链接副本: {', '.join(stale)}"
+        if f["missing"]:
+            print(f"  [MISS] {label}  缺失: {', '.join(f['missing'])}")
+        if f["extra"]:
+            print(f"  [EXTRA]{label}  僵尸: {', '.join(f['extra'])} （源已改名/删除，确认后手动删）")
+        if f["broken"]:
+            print(f"  [BRK ] {label}  死链: {', '.join(f['broken'])}")
+        if f["stale"]:
+            print(f"  [STALE]{label}  非链接副本: {', '.join(f['stale'])}"
                   f"（expected 自建/第三方在本面应是 junction/符号链接；疑似被工具自建副本覆盖，见事故教训）")
-        if unknown:
-            print(f"  [UNK ] {label}  非本体系残留(不删，仅列出): {', '.join(unknown)}")
-        if name_mismatch:
-            print(f"  [NAME] {label}  目录名≠frontmatter name: {', '.join(name_mismatch)}"
+        if f["unknown"]:
+            print(f"  [UNK ] {label}  非本体系残留(不删，仅列出): {', '.join(f['unknown'])}")
+        if f["name_mismatch"]:
+            print(f"  [NAME] {label}  目录名≠frontmatter name: {', '.join(f['name_mismatch'])}"
                   f"（工具按 name 注册，会顶出同名重复；归一：改目录名或改 name）")
-    if adjudicated:
-        print(f"  [裁定] {label}  {len(adjudicated)} 项面内噪音"
+    if f["adjudicated"]:
+        print(f"  [裁定] {label}  {len(f['adjudicated'])} 项面内噪音"
               f"（已裁定：{note}）—— 只提醒、不影响退出码")
-    return bad
+
+
+def audit(label, path, pools, role="", required=False,
+          unknown_names=None, stale_names=None, note=""):
+    if not path.is_dir():
+        print(f"  [WARN] surface missing: {label}（本机无此面）")
+        if required:
+            return True   # 汇总行由 main() 打印
+        return False
+    present, managed, broken = _scan_surface(path)
+    findings = _classify_surface(
+        path, present, managed, broken, pools, role,
+        frozenset(unknown_names or ()), frozenset(stale_names or ()))
+    _render_surface(label, findings, note)
+    return findings["bad"]
 
 
 def retire_mode(sid, surfaces):
