@@ -1,210 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-07-09T09:13:45.189Z",
-      "updatedAt": "2026-07-14T08:01:18.873Z"
-    },
-    "ui-ux-pro-max": {
-      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-      "skillFolderHash": "039881fb83556dfeb60b3cce276392ed47eb491b",
-      "installedAt": "2026-07-09T09:18:49.499Z",
-      "updatedAt": "2026-11-07T18:01:14.837Z"
-    },
-    "ppt-master": {
-      "source": "hugohe3/ppt-master",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/hugohe3/ppt-master.git",
-      "skillPath": "skills/ppt-master/SKILL.md",
-      "skillFolderHash": "869c97d70b19e79edd810a3a8c3bc71328f1a4f7",
-      "installedAt": "2026-07-09T09:26:02.023Z",
-      "updatedAt": "2026-11-07T18:09:27.587Z"
-    },
-    "market-research": {
-      "source": "affaan-m/ECC",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/affaan-m/ECC.git",
-      "skillPath": "skills/market-research/SKILL.md",
-      "skillFolderHash": "c83f8030e9c1965eafdf12ddee97df575a50093b",
-      "installedAt": "2026-07-09T09:31:56.232Z",
-      "updatedAt": "2026-11-07T18:09:28.173Z"
-    },
-    "marketing-campaign": {
-      "source": "affaan-m/ECC",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/affaan-m/ECC.git",
-      "skillPath": "skills/marketing-campaign/SKILL.md",
-      "skillFolderHash": "9320e2aac6c35cf5d30b538c5845f0e0fdcd0ce1",
-      "installedAt": "2026-07-09T09:33:10.700Z",
-      "updatedAt": "2026-11-07T18:09:28.751Z"
-    },
-    "humanizer-zh": {
-      "source": "op7418/Humanizer-zh",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/op7418/Humanizer-zh.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
-      "installedAt": "2026-07-09T09:37:52.296Z",
-      "updatedAt": "2026-11-07T18:09:29.264Z"
-    },
-    "obsidian": {
-      "source": "openclaw/openclaw",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/openclaw/openclaw.git",
-      "skillPath": "skills/obsidian/SKILL.md",
-      "skillFolderHash": "367656f4d5e05be9721750620ad9425071ad6546",
-      "installedAt": "2026-07-09T09:38:41.662Z",
-      "updatedAt": "2026-07-09T09:38:41.662Z"
-    },
-    "doc-coauthoring": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/doc-coauthoring/SKILL.md",
-      "skillFolderHash": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
-      "pluginName": "example-skills",
-      "installedAt": "2026-07-10T04:44:08.947Z",
-      "updatedAt": "2026-07-10T04:44:08.947Z"
-    },
-    "docx": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/docx/SKILL.md",
-      "skillFolderHash": "306eb29b24d14e7636470305a88826c01a4f872c",
-      "installedAt": "2026-07-10T04:44:08.948Z",
-      "updatedAt": "2026-11-07T18:09:31.795Z"
-    },
-    "mcp-builder": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/mcp-builder/SKILL.md",
-      "skillFolderHash": "ea6e4d7bc108b44b3009129688049e23d801f0f3",
-      "pluginName": "example-skills",
-      "installedAt": "2026-07-10T04:44:08.955Z",
-      "updatedAt": "2026-11-07T18:09:32.375Z"
-    },
-    "pdf": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/pdf/SKILL.md",
-      "skillFolderHash": "4b1916c1b9362c466332fbd36108fab908801268",
-      "pluginName": "document-skills",
-      "installedAt": "2026-07-10T04:44:08.955Z",
-      "updatedAt": "2026-11-07T18:09:32.986Z"
-    },
-    "pptx": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/pptx/SKILL.md",
-      "skillFolderHash": "a24a49b228a479cc45a875ff000648e6bcdd5bb0",
-      "installedAt": "2026-07-10T04:44:08.956Z",
-      "updatedAt": "2026-11-07T18:09:35.339Z"
-    },
-    "xlsx": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/xlsx/SKILL.md",
-      "skillFolderHash": "6d3b017b2ec669669409de726a04ab37637d11fe",
-      "installedAt": "2026-07-10T04:44:08.957Z",
-      "updatedAt": "2026-11-07T18:09:37.550Z"
-    },
-    "playwright-cli": {
-      "source": "microsoft/playwright-cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
-      "skillPath": "skills/playwright-cli/SKILL.md",
-      "skillFolderHash": "cc70f6e5f0cf42b82d3f72f6f1c3a4134694d518",
-      "installedAt": "2026-07-10T04:44:20.847Z",
-      "updatedAt": "2026-11-07T18:09:38.109Z"
-    },
-    "browser-use": {
-      "source": "browser-use/browser-use",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/browser-use/browser-use.git",
-      "skillPath": "skills/browser-use/SKILL.md",
-      "skillFolderHash": "2b7c0ad80f2363d851372b5cfdf7d610483d5a41",
-      "installedAt": "2026-07-10T04:44:57.332Z",
-      "updatedAt": "2026-11-07T18:09:38.318Z"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "installedAt": "2026-07-10T04:46:32.531Z",
-      "updatedAt": "2026-11-07T18:09:38.596Z"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
-      "installedAt": "2026-07-10T04:46:32.532Z",
-      "updatedAt": "2026-11-07T18:09:38.868Z"
-    },
-    "guizang-ppt-skill": {
-      "source": "op7418/guizang-ppt-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/op7418/guizang-ppt-skill.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "93d21bf4a73a851907a6eb00acbf30618236667a",
-      "installedAt": "2026-09-05T23:23:46.116Z",
-      "updatedAt": "2026-11-07T18:09:40.412Z"
-    },
-    "huashu-design": {
-      "source": "alchaincyf/huashu-design",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/alchaincyf/huashu-design.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "b2460b031c33ff32d2bf3b97263527daa231e4de",
-      "installedAt": "2026-09-15T22:20:01.755Z",
-      "updatedAt": "2026-11-07T18:09:56.715Z"
-    },
-    "archify": {
-      "source": "tt-a1i/archify",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tt-a1i/archify.git",
-      "skillPath": "archify/SKILL.md",
-      "skillFolderHash": "d5fc699feb186e8be4e2d9e86f850a8ea1b6959e",
-      "installedAt": "2026-09-29T18:05:20.939Z",
-      "updatedAt": "2026-11-07T18:10:03.381Z"
-    },
-    "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
-      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "235e068f9d3fc2402691a14e3e0f4b8ca4b070cb",
-      "installedAt": "2026-11-26T16:48:32.235Z",
-      "updatedAt": "2026-11-26T16:48:32.235Z"
-    },
-    "diagram-design": {
-      "source": "cathrynlavery/diagram-design",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "skillFolderHash": "912c4832afaf65c33969cf025c0a30c05e4f9cdf",
-      "installedAt": "2026-11-26T17:01:23.950Z",
-      "updatedAt": "2026-11-26T17:01:23.950Z",
-      "commit": "b228c5d77794a84150fca41b22940bb316b1398d",
-      "skillPath": "skills/diagram-design/SKILL.md"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -223,5 +17,222 @@
     "warp",
     "zed",
     "claude-code"
-  ]
+  ],
+  "skills": {
+    "archify": {
+      "installedAt": "2026-09-29T18:05:20.939Z",
+      "skillFolderHash": "",
+      "source": "archify.si",
+      "sourceBaseUrl": "https://archify.si",
+      "sourceType": "well-known",
+      "sourceUrl": "https://archify.si/.well-known/agent-skills/archify.4a17373c724aec1ee821e07f3516941d7c378639f82d75253091805aee0e1877.zip",
+      "updatedAt": "2026-12-09T16:32:34.381Z",
+      "wellKnownDigest": "sha256:4a17373c724aec1ee821e07f3516941d7c378639f82d75253091805aee0e1877"
+    },
+    "archify-pr": {
+      "installedAt": "2026-12-09T16:32:34.383Z",
+      "skillFolderHash": "",
+      "source": "archify.si",
+      "sourceBaseUrl": "https://archify.si",
+      "sourceType": "well-known",
+      "sourceUrl": "https://archify.si/.well-known/agent-skills/archify-pr.d0e4ef9eabb6d74a5fca4bb50182e5acbc61019b2c5636cd930bf53b127f5422.zip",
+      "updatedAt": "2026-12-09T16:32:34.383Z",
+      "wellKnownDigest": "sha256:d0e4ef9eabb6d74a5fca4bb50182e5acbc61019b2c5636cd930bf53b127f5422"
+    },
+    "browser-use": {
+      "installedAt": "2026-07-10T04:44:57.332Z",
+      "skillFolderHash": "2b7c0ad80f2363d851372b5cfdf7d610483d5a41",
+      "skillPath": "skills/browser-use/SKILL.md",
+      "source": "browser-use/browser-use",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/browser-use/browser-use.git",
+      "updatedAt": "2026-11-07T18:09:38.318Z"
+    },
+    "diagram-design": {
+      "commit": "b228c5d77794a84150fca41b22940bb316b1398d",
+      "installedAt": "2026-11-26T17:01:23.950Z",
+      "skillFolderHash": "912c4832afaf65c33969cf025c0a30c05e4f9cdf",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
+      "updatedAt": "2026-11-26T17:01:23.950Z"
+    },
+    "doc-coauthoring": {
+      "installedAt": "2026-07-10T04:44:08.947Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
+      "skillPath": "skills/doc-coauthoring/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-07-10T04:44:08.947Z"
+    },
+    "docx": {
+      "installedAt": "2026-07-10T04:44:08.948Z",
+      "skillFolderHash": "306eb29b24d14e7636470305a88826c01a4f872c",
+      "skillPath": "skills/docx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-07T18:09:31.795Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-07-09T09:13:45.189Z",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-07-14T08:01:18.873Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-07-10T04:46:32.531Z",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-07T18:09:38.596Z"
+    },
+    "grilling": {
+      "installedAt": "2026-07-10T04:46:32.532Z",
+      "skillFolderHash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-11-07T18:09:38.868Z"
+    },
+    "guizang-ppt-skill": {
+      "installedAt": "2026-09-05T23:23:46.116Z",
+      "skillFolderHash": "93d21bf4a73a851907a6eb00acbf30618236667a",
+      "skillPath": "SKILL.md",
+      "source": "op7418/guizang-ppt-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/op7418/guizang-ppt-skill.git",
+      "updatedAt": "2026-11-07T18:09:40.412Z"
+    },
+    "huashu-design": {
+      "installedAt": "2026-09-15T22:20:01.755Z",
+      "skillFolderHash": "b2460b031c33ff32d2bf3b97263527daa231e4de",
+      "skillPath": "SKILL.md",
+      "source": "alchaincyf/huashu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/alchaincyf/huashu-design.git",
+      "updatedAt": "2026-11-07T18:09:56.715Z"
+    },
+    "humanizer-zh": {
+      "installedAt": "2026-07-09T09:37:52.296Z",
+      "skillFolderHash": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "skillPath": "SKILL.md",
+      "source": "op7418/Humanizer-zh",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/op7418/Humanizer-zh.git",
+      "updatedAt": "2026-11-07T18:09:29.264Z"
+    },
+    "impeccable": {
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "installedAt": "2026-11-26T16:48:32.235Z",
+      "skillFolderHash": "235e068f9d3fc2402691a14e3e0f4b8ca4b070cb",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "updatedAt": "2026-11-26T16:48:32.235Z"
+    },
+    "market-research": {
+      "installedAt": "2026-07-09T09:31:56.232Z",
+      "skillFolderHash": "c83f8030e9c1965eafdf12ddee97df575a50093b",
+      "skillPath": "skills/market-research/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/affaan-m/ECC.git",
+      "updatedAt": "2026-11-07T18:09:28.173Z"
+    },
+    "marketing-campaign": {
+      "installedAt": "2026-07-09T09:33:10.700Z",
+      "skillFolderHash": "9320e2aac6c35cf5d30b538c5845f0e0fdcd0ce1",
+      "skillPath": "skills/marketing-campaign/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/affaan-m/ECC.git",
+      "updatedAt": "2026-11-07T18:09:28.751Z"
+    },
+    "mcp-builder": {
+      "installedAt": "2026-07-10T04:44:08.955Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "ea6e4d7bc108b44b3009129688049e23d801f0f3",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-07T18:09:32.375Z"
+    },
+    "obsidian": {
+      "installedAt": "2026-07-09T09:38:41.662Z",
+      "skillFolderHash": "367656f4d5e05be9721750620ad9425071ad6546",
+      "skillPath": "skills/obsidian/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/openclaw/openclaw.git",
+      "updatedAt": "2026-07-09T09:38:41.662Z"
+    },
+    "pdf": {
+      "installedAt": "2026-07-10T04:44:08.955Z",
+      "pluginName": "document-skills",
+      "skillFolderHash": "4b1916c1b9362c466332fbd36108fab908801268",
+      "skillPath": "skills/pdf/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-07T18:09:32.986Z"
+    },
+    "playwright-cli": {
+      "installedAt": "2026-07-10T04:44:20.847Z",
+      "skillFolderHash": "cc70f6e5f0cf42b82d3f72f6f1c3a4134694d518",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/microsoft/playwright-cli.git",
+      "updatedAt": "2026-11-07T18:09:38.109Z"
+    },
+    "ppt-master": {
+      "installedAt": "2026-07-09T09:26:02.023Z",
+      "skillFolderHash": "869c97d70b19e79edd810a3a8c3bc71328f1a4f7",
+      "skillPath": "skills/ppt-master/SKILL.md",
+      "source": "hugohe3/ppt-master",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hugohe3/ppt-master.git",
+      "updatedAt": "2026-11-07T18:09:27.587Z"
+    },
+    "pptx": {
+      "installedAt": "2026-07-10T04:44:08.956Z",
+      "skillFolderHash": "a24a49b228a479cc45a875ff000648e6bcdd5bb0",
+      "skillPath": "skills/pptx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-07T18:09:35.339Z"
+    },
+    "ui-ux-pro-max": {
+      "installedAt": "2026-07-09T09:18:49.499Z",
+      "skillFolderHash": "039881fb83556dfeb60b3cce276392ed47eb491b",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "updatedAt": "2026-11-07T18:01:14.837Z"
+    },
+    "xlsx": {
+      "installedAt": "2026-07-10T04:44:08.957Z",
+      "skillFolderHash": "6d3b017b2ec669669409de726a04ab37637d11fe",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-07T18:09:37.550Z"
+    }
+  },
+  "version": 3
 }
