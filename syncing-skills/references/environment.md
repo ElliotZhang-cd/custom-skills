@@ -2,8 +2,7 @@
 
 ## 真相源
 
-- **自建技能**：GitHub `ElliotZhang-cd/custom-skills`（唯一源头）。两端各一个 clone：WSL `~/custom-skills/`、Windows `%USERPROFILE%\custom-skills`，都能编辑，但**只有 push 才算发布**（见 `docs/adr/0001`）。投影目标里的任何改动都不算数。
-- 历史：曾有「第二个来源」（LLMWiki 仓库里的 `maintaining-llm-wiki`，独立仓库独立历史），2026-10-25 退役并入自建（`docs/adr/0005`）——仓库现在是唯一的内容源头。LLMWiki 仓库仍在，但只作**落账**去处（体系级改动写它的 `log.md`），不再是技能来源。
+- **自建技能**：GitHub `ElliotZhang-cd/custom-skills`（唯一源头）。两端各一个 clone：WSL `~/custom-skills/`、Windows `%USERPROFILE%\custom-skills`，都能编辑，但**只有 push 才算发布**（见 `docs/adr/0001`）。投影目标里的任何改动都不算数。仓库现在是唯一的内容源头，没有第二个技能来源。
 
 ## 三类来源
 
@@ -42,7 +41,6 @@
 | `README.md` | 人 | 目标一览（生成）、四类来源、硬规则、日常操作指路 |
 | 本技能 | agent | 四类操作的分步流程、判定分级、排查手册 |
 | `docs/adr/` | 人 | 难回退的决定及其理由（一条决定一个文件） |
-| LLMWiki `wiki/syntheses/skill-maintenance-workflow.md` | 人 | 为什么这样定、版本沿革、事故教训 |
 | `specs/syncing-skills/` | 维护者 | 本技能的需求/设计/任务/规则（构建期的产物） |
 
 ## 已知盲区
