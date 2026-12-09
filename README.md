@@ -98,7 +98,6 @@ WSL 同步:          bash scripts/sync-wsl.sh      （同上）
 <技能名>/SKILL.md        自建技能（仓库根下含 SKILL.md 的目录即一个技能）
 scripts/                 分发与对账工具（分发目标声明、补链、对账、派生表生成）
 manual-skills.md         手工技能登记表
-specs/syncing-skills/    本技能的需求 / 设计 / 任务 / 规则
 docs/adr/                难回退的决定及其理由（一条决定一个文件）
 README.md                本文件（生成块 + 硬规则）
 sync-custom-skills.bat   Windows 一键同步入口（转发到 scripts/sync-windows.bat）
@@ -114,5 +113,4 @@ check-all.bat            跨端一键对账入口（本机 + WSL，任一端失�
 
 - `docs/architecture.md` — **结构总图**：五层归属、不变量、机制契约、盲区总账、文档分工（先读这个）。
 - `docs/adr/` — 难回退的决定及其理由，一条决定一个文件（目录即清单）。
-- `specs/syncing-skills/` — 本技能**构建期**的需求、设计、任务与规则（已冻结，勿据以操作）。
 - LLMWiki 的 `wiki/syntheses/skill-maintenance-workflow.md` — 为什么这样定、版本沿革与事故教训。
