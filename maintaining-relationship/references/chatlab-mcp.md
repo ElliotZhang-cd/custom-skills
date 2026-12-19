@@ -36,7 +36,7 @@
 
    **Windows 上必须用 `node` + 绝对路径，不要写 `clb`。** npm 全局装在 Windows 只生成 `clb.cmd` 和 shell 脚本，没有 `.exe`；用 spawn 直接调 `clb` 会 `ENOENT`，调 `clb.cmd` 会 `EINVAL`。实测只有 `node` + `chatlab.mjs` 绝对路径能稳定握手。
 
-   `<npm-global-root>` 怎么取：Windows 是 `%APPDATA%\npm`，macOS/Linux 通常是 `$(npm root -g)` 的上一级，或直接 `npm root -g` 得到 `.../node_modules` 再拼包名。**不要照抄别人的用户名路径**，换机器必然失效。
+   `<npm-global-root>` 怎么取：Windows 是 `%APPDATA%/npm`，macOS/Linux 通常是 `$(npm root -g)` 的上一级，或直接 `npm root -g` 得到 `.../node_modules` 再拼包名。**不要照抄别人的用户名路径**，换机器必然失效。
 
 4. **在线检查**：工具列表里应出现 19 个 `chatlab_*` 工具。没有就是没连上，按上面三步排查，**不要用编造的内容继续分析**。
 
@@ -95,6 +95,8 @@ meta(name, platform, type, imported_at, group_id, group_avatar, owner_id,
    ```
 3. **`type = 0` 是普通文本**。其他类型（1、7、25、80…）是图片、表情、系统消息等，做文本分析时必须过滤 `type = 0`。
 4. **`meta.owner_id` 是 A 的 `platform_id`。** 判定谁是 A、谁是 B，唯一可靠依据就是它。
+
+消息 id 只用于内部核对，不对 A 展示；给 A 的引文用「日期 + 北京时间 + 原话短引」（A 明确要求过不要编号）。
 
 ## 四、A / B 判定
 
