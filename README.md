@@ -82,7 +82,7 @@
 
 **流程细节不在这里复述**——完整流程见技能 `syncing-skills/`（`SKILL.md` 是入口），对账输出怎么读见它的 `references/reconciliation.md`。
 
-两条一键命令 + 一条跨端对账：
+两条一键命令 + 一条跨端对账（均在**仓库根**执行：Windows `%USERPROFILE%\custom-skills` / WSL `~/custom-skills`；不要在各平台的分发目录里跑，那里只有技能的链接/副本，没有 `scripts/` 与这些入口脚本）：
 
 ```
 Windows 同步:       sync-custom-skills.bat        （--strict：对账失败 → 退出码 1）
@@ -93,6 +93,8 @@ WSL 同步:          bash scripts/sync-wsl.sh      （同上）
 两端脚本各自的分步流程（步数、顺序、脏树守卫、锁快照等）见 skill 的 `references/workflows.md`——本文不复述操作细节。
 
 ## 目录
+
+以下是**仓库根**的布局；各 agent 平台的分发目录（如 `%USERPROFILE%\.workbuddy\skills`）不在其中——那是链接/副本的落点，只含技能包（`SKILL.md` + `references/`），不含 `scripts/` 与入口脚本。命令一律在仓库根执行。
 
 ```
 <技能名>/SKILL.md        自建技能（仓库根下含 SKILL.md 的目录即一个技能）

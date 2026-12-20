@@ -1,6 +1,8 @@
 # 各类操作的分步流程
 
-命令里的 `scripts/…` 都相对仓库根。Windows 用 `python`，WSL 用 `python3`。
+## 先定位仓库根
+
+命令里的 `scripts/…` 都相对**仓库根**（Windows `%USERPROFILE%\custom-skills` / WSL `~/custom-skills`），**不是**相对技能包目录——本技能被分发到各目标后，其目录（如 `~/.workbuddy/skills/syncing-skills/`）只含 `SKILL.md` 与 `references/`，没有 `scripts/`。先 `cd` 到仓库根再执行；在技能包目录直接跑会报文件不存在。Windows 用 `python`，WSL 用 `python3`。
 
 ---
 

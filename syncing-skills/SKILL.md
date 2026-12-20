@@ -11,6 +11,15 @@ description: 维护和管理我的技能列表与各 agent 平台的分发，让
 
 本技能从**已经写好的技能包**出发——只管它们落到哪些平台、怎么同步、怎么对账、怎么退役，不评审技能内容。
 
+## 运行环境（先定位仓库根）
+
+本文件的 `SKILL.md` 与 `references/` 位于**技能包目录**，它可能出现在任一分发目标下（如 `~/.workbuddy/skills/syncing-skills/`、`~/.claude/skills/syncing-skills/`）。该目录**不含** `scripts/`、`README.md`、`manual-skills.md` 与两个 `.bat` 入口——它们只在**仓库根**：
+
+- Windows：`%USERPROFILE%\custom-skills`
+- WSL：`~/custom-skills`
+
+下文所有 `scripts/…`、`check-all.bat`、`sync-custom-skills.bat`、`README.md`、`manual-skills.md` 路径都**相对仓库根**，不是相对技能包目录。执行前先 `cd` 到仓库根；从技能包目录直接跑 `python scripts\check_distribution.py` 会报文件不存在。
+
 ## Workflow
 
 1. **先判定输入属于哪一类**（来源类别与真相源见 `references/environment.md`）：
@@ -46,6 +55,8 @@ description: 维护和管理我的技能列表与各 agent 平台的分发，让
 - 体系硬规则（禁止无账拷贝、禁止向 junction 目标复制、自建不进第三方 CLI 锁文件、各平台第三方仓库层只能由 npx 写）见 `README.md`；整体结构与不变量见 `docs/architecture.md`；为什么这样定见 `docs/adr/`。
 
 ## Verification
+
+以下命令均在**仓库根**执行（见「运行环境」），命令里的 `scripts/…` 相对仓库根而非技能包目录。
 
 ```bash
 # 对账：两端各跑一次（Windows 用 python，WSL 用 python3）
