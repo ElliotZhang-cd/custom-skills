@@ -244,6 +244,16 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "updatedAt": "2026-12-21T07:39:52.168Z",
       "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+    },
+    "cinetic-studio": {
+      "source": "Leonxlnx/cinetic",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/cinetic.git",
+      "commit": "07e41b240ad41e3831732b2257e491882b6c4ef3",
+      "skillPath": "skills/cinetic-studio/SKILL.md",
+      "skillFolderHash": "2600b0ed5d2eb015916dc396b3112e2ff0ac32cd",
+      "installedAt": "2026-12-27T14:53:24.215Z",
+      "updatedAt": "2026-12-27T14:53:24.215Z"
     }
   },
   "version": 3
