@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """proxy-adapt - 探测可用网络出口并临时注入代理配置执行命令。
 
-按实测连通性选择：环境变量代理 → 常见手动代理端口 → 直连。
-不修改任何持久化配置；只通过环境变量与 GIT_CONFIG_* 影响当前子进程。
+按实测连通性选择：环境变量代理 → 常见手动代理端口 → 其他本机监听端口 → 直连。
+扫描本机监听端口以适配会话代理端口轮换；不修改任何持久化配置。
 
 用法:
   python scripts/proxy-adapt.py --probe
@@ -10,13 +10,15 @@
   python scripts/proxy-adapt.py -- npx skills update -g -y
 """
 import os
+import re
 import socket
 import subprocess
 import sys
 from urllib.parse import urlparse
 
 PROBE_URL = 'https://github.com/ElliotZhang-cd/custom-skills.git'
-PROBE_TIMEOUT = 7
+CONNECT_TIMEOUT = 0.6
+GIT_TIMEOUT = 4
 COMMON_PORTS = (7890, 7897, 10809, 1080, 8080)
 PROXY_ENV_KEYS = ('HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'ALL_PROXY', 'all_proxy')
 
@@ -29,13 +31,40 @@ def env_proxy():
     return None
 
 
-def port_open(proxy_url):
+def listening_local_ports():
+    ports = set()
+    try:
+        if sys.platform == 'win32':
+            raw = subprocess.run(['netstat', '-ano'], capture_output=True, timeout=5).stdout
+            text = raw.decode('utf-8', errors='replace') if raw else ''
+            for line in text.splitlines():
+                parts = line.split()
+                if len(parts) >= 4 and parts[0].upper().startswith('TCP') and parts[3].upper() == 'LISTENING':
+                    match = re.match(r'^127\.0\.0\.1:(\d+)$', parts[1])
+                    if match:
+                        ports.add(int(match.group(1)))
+        else:
+            raw = subprocess.run(['ss', '-ltn'], capture_output=True, timeout=5).stdout
+            text = raw.decode('utf-8', errors='replace') if raw else ''
+            for line in text.splitlines():
+                match = re.search(r'127\.0\.0\.1:(\d+)', line)
+                if match:
+                    ports.add(int(match.group(1)))
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    return ports
+
+
+def is_http_proxy(proxy_url):
     try:
         parsed = urlparse(proxy_url)
         host = parsed.hostname or '127.0.0.1'
         port = parsed.port or 80
-        with socket.create_connection((host, port), timeout=0.4):
-            return True
+        sock = socket.create_connection((host, port), timeout=CONNECT_TIMEOUT)
+        sock.sendall(b'CONNECT github.com:443 HTTP/1.1\r\nHost: github.com:443\r\n\r\n')
+        response = sock.recv(32)
+        sock.close()
+        return response.startswith(b'HTTP/1.')
     except OSError:
         return False
 
@@ -44,12 +73,15 @@ def candidates():
     seen = set()
     out = []
     env_val = env_proxy()
-    if env_val and env_val not in seen:
+    if env_val and env_val not in seen and is_http_proxy(env_val):
         seen.add(env_val)
         out.append(env_val)
-    for port in COMMON_PORTS:
+
+    ports = listening_local_ports()
+    ordered = list(COMMON_PORTS) + sorted(p for p in ports if p not in COMMON_PORTS)
+    for port in ordered:
         url = 'http://127.0.0.1:%d' % port
-        if url not in seen and port_open(url):
+        if url not in seen and is_http_proxy(url):
             seen.add(url)
             out.append(url)
     out.append(None)
@@ -77,7 +109,7 @@ def works(proxy):
     try:
         result = subprocess.run(
             ['git', 'ls-remote', PROBE_URL, 'HEAD'],
-            env=child_env(proxy), capture_output=True, timeout=PROBE_TIMEOUT,
+            env=child_env(proxy), capture_output=True, timeout=GIT_TIMEOUT,
         )
         return result.returncode == 0 and bool(result.stdout.strip())
     except (OSError, subprocess.TimeoutExpired):
@@ -108,7 +140,7 @@ def main():
         print('[proxy-adapt] 无可用出口，已尝试: ' + ', '.join(tried), file=sys.stderr)
         return 1
 
-    print('[proxy-adapt] 选定: %s (探测顺序: %s)' % (chosen or '直连', ' → '.join(tried)),
+    print('[proxy-adapt] 选定: %s (探测: %s)' % (chosen or '直连', ' → '.join(tried)),
           file=sys.stderr)
     if probe_only:
         return 0
