@@ -63,7 +63,9 @@
     {"relpath": ".openclaw/skills", "note": "同上"},
     {"relpath": ".trae-cn/skills", "note": "同上"},
     {"relpath": ".jazz/skills", "note": "同上"},
-    {"relpath": ".vibe/skills", "note": "同上"}
+    {"relpath": ".vibe/skills", "note": "同上"},
+    {"relpath": ".codex/skills", "note": "Firecrawl CLI 的 agent 表条目（claude-code/codex/github-copilot）：2026-12-28 首次 firecrawl init 时物化的到仓库层 symlink（仅 firecrawl 系技能，无真实副本），非本体系，不入账；要清爽可整目录删除，下次 init 会再建"},
+    {"relpath": ".copilot/skills", "note": "同上（GitHub Copilot CLI 的 Firecrawl 技能 symlink）"}
   ],
   "noise_entries": [
     {"surface": "workbuddy", "unknown_exempt": ["agently-mail", "automation-workflows", "docx", "excel-xlsx", "find-skills__skillhub", "nano-pdf__skillhub", "obsidian", "pdf", "pdf-text-extractor", "playwright-mcp__skillhub", "ppt-generator__skillhub", "self-improving-agent__skillhub", "summarize__skillhub", "web-scraper", "wechat-article-search", "wechat-article-spider__skillhub", "word-docx", "xlsx"], "stale_exempt": ["docx", "pdf", "xlsx"], "fingerprint": "8204806f60ee", "note": "workbuddy skillhub/市场件 + 与 npx 第三方同名的 WorkBuddy 自带技能（docx/pdf/xlsx），均由其自身机制管理，非本体系，不入账；2026-12-06 起这三项豁免 [STALE]（保留自带、不建 junction，判定语义改动见 LLMWiki log.md）（同名 grill-me 旧副本已于 2026-10-25 清理——该名字在 npx 锁里，属冻结副本）；2026-12-06 拆分字段：unknown_exempt 管 [UNK ]/[NAME] 豁免，stale_exempt 只管 [STALE] 豁免，fingerprint 锁定并集构成，增删须重新裁定"}
